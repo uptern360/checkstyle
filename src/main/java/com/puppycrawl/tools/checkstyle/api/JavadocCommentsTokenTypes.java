@@ -1661,6 +1661,36 @@ public final class JavadocCommentsTokenTypes {
 
     /**
      * Format specifier inside Javadoc content.
+     *
+     * <p><b>Example:</b></p>
+     * <pre>{@code
+     * {@link String#format(String, Object...) String.format("Value: %d", value)}
+     * }</pre>
+     *
+     * <p><b>Tree:</b></p>
+     * <pre>{@code
+     * JAVADOC_CONTENT -> JAVADOC_CONTENT
+     * `--JAVADOC_INLINE_TAG -> JAVADOC_INLINE_TAG
+     *     `--LINK_INLINE_TAG -> LINK_INLINE_TAG
+     *         |--JAVADOC_INLINE_TAG_START -> { @
+     *         |--TAG_NAME -> link
+     *         |--TEXT ->
+     *         |--REFERENCE -> REFERENCE
+     *         |   |--IDENTIFIER -> String
+     *         |   |--HASH -> #
+     *         |   `--MEMBER_REFERENCE -> MEMBER_REFERENCE
+     *         |       |--IDENTIFIER -> format
+     *         |       |--LPAREN -> (
+     *         |       |--PARAMETER_TYPE_LIST -> PARAMETER_TYPE_LIST
+     *         |       |   |--PARAMETER_TYPE -> String
+     *         |       |   |--COMMA -> ,
+     *         |       |   |--TEXT ->
+     *         |       |   `--PARAMETER_TYPE -> Object...
+     *         |       `--RPAREN -> )
+     *         |--DESCRIPTION -> DESCRIPTION
+     *         |   `--TEXT ->  String.format("Value: %d", value)
+     *         `--JAVADOC_INLINE_TAG_END -> }
+     * }</pre>
      */
     public static final int FORMAT_SPECIFIER = JavadocCommentsLexer.FORMAT_SPECIFIER;
 
